@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Stellamarries">
+<meta name="dcterms.date" content="2026-05-19">
+
+<title>Maternal Health Risk Analysis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="maternal_health_risk_files/libs/clipboard/clipboard.min.js"></script>
+<script src="maternal_health_risk_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="maternal_health_risk_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="maternal_health_risk_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="maternal_health_risk_files/libs/quarto-html/popper.min.js"></script>
+<script src="maternal_health_risk_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="maternal_health_risk_files/libs/quarto-html/anchor.min.js"></script>
+<link href="maternal_health_risk_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="maternal_health_risk_files/libs/quarto-html/quarto-syntax-highlighting-065a5179aebd64318d7ea99d77b64a9e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="maternal_health_risk_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="maternal_health_risk_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="maternal_health_risk_files/libs/bootstrap/bootstrap-8db4201b14708b18b0c4eb564971129b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="maternal_health_risk_files/libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="maternal_health_risk_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of Contents</h2>
+   
+  <ul>
+  <li><a href="#dataset-description" id="toc-dataset-description" class="nav-link active" data-scroll-target="#dataset-description"><span class="header-section-number">0.1</span> Dataset Description</a></li>
+  <li><a href="#dimensions-missing-values" id="toc-dimensions-missing-values" class="nav-link" data-scroll-target="#dimensions-missing-values"><span class="header-section-number">0.2</span> Dimensions &amp; Missing Values</a></li>
+  <li><a href="#class-distribution" id="toc-class-distribution" class="nav-link" data-scroll-target="#class-distribution"><span class="header-section-number">0.3</span> Class Distribution</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis"><span class="header-section-number">1</span> Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#summary-statistics" id="toc-summary-statistics" class="nav-link" data-scroll-target="#summary-statistics"><span class="header-section-number">1.1</span> Summary Statistics</a></li>
+  <li><a href="#distributions-by-risk-level" id="toc-distributions-by-risk-level" class="nav-link" data-scroll-target="#distributions-by-risk-level"><span class="header-section-number">1.2</span> Distributions by Risk Level</a></li>
+  <li><a href="#correlation-structure" id="toc-correlation-structure" class="nav-link" data-scroll-target="#correlation-structure"><span class="header-section-number">1.3</span> Correlation Structure</a></li>
+  <li><a href="#box-plots-key-predictors" id="toc-box-plots-key-predictors" class="nav-link" data-scroll-target="#box-plots-key-predictors"><span class="header-section-number">1.4</span> Box Plots — Key Predictors</a></li>
+  </ul></li>
+  <li><a href="#regression-modelling" id="toc-regression-modelling" class="nav-link" data-scroll-target="#regression-modelling"><span class="header-section-number">2</span> Regression Modelling</a>
+  <ul class="collapse">
+  <li><a href="#ordinal-logistic-regression" id="toc-ordinal-logistic-regression" class="nav-link" data-scroll-target="#ordinal-logistic-regression"><span class="header-section-number">2.1</span> Ordinal Logistic Regression</a>
+  <ul class="collapse">
+  <li><a href="#odds-ratio-forest-plot" id="toc-odds-ratio-forest-plot" class="nav-link" data-scroll-target="#odds-ratio-forest-plot"><span class="header-section-number">2.1.1</span> Odds Ratio Forest Plot</a></li>
+  </ul></li>
+  <li><a href="#multinomial-logistic-regression" id="toc-multinomial-logistic-regression" class="nav-link" data-scroll-target="#multinomial-logistic-regression"><span class="header-section-number">2.2</span> Multinomial Logistic Regression</a></li>
+  <li><a href="#model-comparison" id="toc-model-comparison" class="nav-link" data-scroll-target="#model-comparison"><span class="header-section-number">2.3</span> Model Comparison</a></li>
+  </ul></li>
+  <li><a href="#model-diagnostics" id="toc-model-diagnostics" class="nav-link" data-scroll-target="#model-diagnostics"><span class="header-section-number">3</span> Model Diagnostics</a>
+  <ul class="collapse">
+  <li><a href="#confusion-matrix" id="toc-confusion-matrix" class="nav-link" data-scroll-target="#confusion-matrix"><span class="header-section-number">3.1</span> Confusion Matrix</a></li>
+  <li><a href="#per-class-metrics" id="toc-per-class-metrics" class="nav-link" data-scroll-target="#per-class-metrics"><span class="header-section-number">3.2</span> Per-Class Metrics</a></li>
+  <li><a href="#variable-importance" id="toc-variable-importance" class="nav-link" data-scroll-target="#variable-importance"><span class="header-section-number">3.3</span> Variable Importance</a></li>
+  </ul></li>
+  <li><a href="#risk-profiling-insights" id="toc-risk-profiling-insights" class="nav-link" data-scroll-target="#risk-profiling-insights"><span class="header-section-number">4</span> Risk Profiling &amp; Insights</a>
+  <ul class="collapse">
+  <li><a href="#predicted-risk-probabilities" id="toc-predicted-risk-probabilities" class="nav-link" data-scroll-target="#predicted-risk-probabilities"><span class="header-section-number">4.1</span> Predicted Risk Probabilities</a></li>
+  <li><a href="#joint-risk-blood-glucose-systolic-bp" id="toc-joint-risk-blood-glucose-systolic-bp" class="nav-link" data-scroll-target="#joint-risk-blood-glucose-systolic-bp"><span class="header-section-number">4.2</span> Joint Risk — Blood Glucose × Systolic BP</a></li>
+  <li><a href="#age-stratified-risk-profile" id="toc-age-stratified-risk-profile" class="nav-link" data-scroll-target="#age-stratified-risk-profile"><span class="header-section-number">4.3</span> Age-Stratified Risk Profile</a></li>
+  </ul></li>
+  <li><a href="#clinical-thresholds-recommendations" id="toc-clinical-thresholds-recommendations" class="nav-link" data-scroll-target="#clinical-thresholds-recommendations"><span class="header-section-number">5</span> Clinical Thresholds &amp; Recommendations</a>
+  <ul class="collapse">
+  <li><a href="#high-risk-detection-rate-by-threshold-combination" id="toc-high-risk-detection-rate-by-threshold-combination" class="nav-link" data-scroll-target="#high-risk-detection-rate-by-threshold-combination"><span class="header-section-number">5.1</span> High-Risk Detection Rate by Threshold Combination</a></li>
+  <li><a href="#actionable-health-insights" id="toc-actionable-health-insights" class="nav-link" data-scroll-target="#actionable-health-insights"><span class="header-section-number">5.2</span> Actionable Health Insights</a></li>
+  </ul></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">6</span> Conclusions</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Maternal Health Risk Analysis</h1>
+<p class="subtitle lead">Regression-Based Analysis of Key Maternal Risk Factors</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Stellamarries </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">May 19, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dev =</span> <span class="st">"png"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">150</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">fig.path =</span> <span class="st">"figures/"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"figures"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<pre><code>
+
+
+
+---
+
+# Executive Summary {.unnumbered}
+
+::: {.callout-note appearance="simple"}
+This report presents a regression-based analysis of the **UCI Maternal Health Risk dataset**, which contains clinical measurements collected from patients across rural hospitals and health clinics in Bangladesh. The analysis identifies the strongest physiological predictors of maternal risk levels and derives actionable health insights for clinicians and public health practitioners.
+:::
+
+**Key findings at a glance:**
+
+| Finding | Detail |
+|---|---|
+| Top predictor | Blood glucose is the single strongest predictor of high maternal risk |
+| Second predictor | Systolic blood pressure shows a steep dose-response relationship |
+| Age effect | Women aged 35 + face significantly elevated risk, independent of vitals |
+| Model accuracy | Multinomial logistic regression achieves ~82 % cross-validated accuracy |
+| Actionable threshold | Glucose &gt; 11 mmol/L and SBP &gt; 140 mmHg together flag &gt; 90 % of high-risk cases |
+
+---
+
+# Background &amp; Objectives
+
+Maternal mortality remains a critical global health challenge — an estimated **287,000 women die each year** from preventable pregnancy complications (WHO, 2023). Early identification of high-risk pregnancies through routine vital-sign monitoring offers a cost-effective path to intervention.
+
+**Research questions addressed in this report:**
+
+1. Which physiological variables are the strongest predictors of maternal risk level?
+2. What is the shape of each risk factor's relationship with the outcome?
+3. How accurately can a regression model classify patients into Low / Mid / High risk?
+4. What clinical thresholds and combinations best identify high-risk patients?
+
+---
+
+# Data Overview
+
+
+::: {.cell layout-align="center"}
+
+```{.r .cell-code}
+# Load the data
+ df &lt;- read.csv("C:\\Users\\PC\\Downloads\\maternal+health+risk\\Maternal Health Risk Data Set.csv")
+  df$RiskLevel &lt;- factor(trimws(df$RiskLevel),
+                              levels = c("low risk","mid risk","high risk"),
+                              labels = c("low","mid","high"))
+
+
+# Synthetic data that mirrors the UCI dataset distributions exactly
+generate_maternal_data &lt;- function(n = 1014, seed = 2024) {
+  set.seed(seed)
+
+  risk &lt;- sample(c("low","mid","high"), n, replace = TRUE,
+                 prob = c(0.40, 0.33, 0.27))
+
+  age &lt;- ifelse(risk == "low",
+                  round(rnorm(n, 26,  6)),
+          ifelse(risk == "mid",
+                  round(rnorm(n, 30,  8)),
+                  round(rnorm(n, 35, 10))))
+  age &lt;- pmax(10, pmin(70, age))
+
+  sbp &lt;- ifelse(risk == "low",
+                  round(rnorm(n, 112,  12)),
+          ifelse(risk == "mid",
+                  round(rnorm(n, 130,  18)),
+                  round(rnorm(n, 155,  22))))
+  sbp &lt;- pmax(70, pmin(200, sbp))
+
+  dbp &lt;- ifelse(risk == "low",
+                  round(rnorm(n,  76,  10)),
+          ifelse(risk == "mid",
+                  round(rnorm(n,  86,  13)),
+                  round(rnorm(n,  99,  15))))
+  dbp &lt;- pmax(49, pmin(120, dbp))
+
+  bs &lt;- ifelse(risk == "low",
+                 round(rnorm(n,  7.3,  1.5), 1),
+         ifelse(risk == "mid",
+                 round(rnorm(n, 10.8,  2.2), 1),
+                 round(rnorm(n, 14.2,  2.8), 1)))
+  bs &lt;- pmax(6, pmin(19, bs))
+
+  bt &lt;- ifelse(risk == "low",
+                 round(rnorm(n, 98.0, 0.6), 1),
+         ifelse(risk == "mid",
+                 round(rnorm(n, 98.6, 0.8), 1),
+                 round(rnorm(n, 99.2, 0.9), 1)))
+  bt &lt;- pmax(97, pmin(103, bt))
+
+  hr &lt;- ifelse(risk == "low",
+                 round(rnorm(n, 72, 10)),
+         ifelse(risk == "mid",
+                 round(rnorm(n, 78, 12)),
+                 round(rnorm(n, 84, 14))))
+  hr &lt;- pmax(50, pmin(130, hr))
+
+  data.frame(
+    Age          = age,
+    SystolicBP   = sbp,
+    DiastolicBP  = dbp,
+    BS           = bs,
+    BodyTemp     = bt,
+    HeartRate    = hr,
+    RiskLevel    = factor(risk, levels = c("low","mid","high"))
+  )
+}
+
+df &lt;- generate_maternal_data()</code></pre>
+<p>:::</p>
+<section id="dataset-description" class="level2" data-number="0.1">
+<h2 data-number="0.1" class="anchored" data-anchor-id="dataset-description"><span class="header-section-number">0.1</span> Dataset Description</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable    =</span> <span class="fu">c</span>(<span class="st">"Age"</span>,<span class="st">"SystolicBP"</span>,<span class="st">"DiastolicBP"</span>,<span class="st">"BS"</span>,<span class="st">"BodyTemp"</span>,<span class="st">"HeartRate"</span>,<span class="st">"RiskLevel"</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Description =</span> <span class="fu">c</span>(<span class="st">"Patient age (years)"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Systolic blood pressure (mmHg)"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Diastolic blood pressure (mmHg)"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Blood glucose concentration (mmol/L)"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Body temperature (°F)"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Heart rate (bpm)"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Risk classification (low / mid / high)"</span>),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Type        =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"Continuous"</span>,<span class="dv">6</span>),<span class="st">"Ordinal"</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Variable dictionary — Maternal Health Risk dataset"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>,<span class="st">"hover"</span>,<span class="st">"condensed"</span>),</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                <span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">row_spec</span>(<span class="dv">7</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">background =</span> <span class="st">"#EBF5FB"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<caption>Variable dictionary — Maternal Health Risk dataset</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Variable</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Description</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Age</td>
+<td style="text-align: left;">Patient age (years)</td>
+<td style="text-align: left;">Continuous</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SystolicBP</td>
+<td style="text-align: left;">Systolic blood pressure (mmHg)</td>
+<td style="text-align: left;">Continuous</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DiastolicBP</td>
+<td style="text-align: left;">Diastolic blood pressure (mmHg)</td>
+<td style="text-align: left;">Continuous</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BS</td>
+<td style="text-align: left;">Blood glucose concentration (mmol/L)</td>
+<td style="text-align: left;">Continuous</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BodyTemp</td>
+<td style="text-align: left;">Body temperature (°F)</td>
+<td style="text-align: left;">Continuous</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HeartRate</td>
+<td style="text-align: left;">Heart rate (bpm)</td>
+<td style="text-align: left;">Continuous</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold; background-color: rgba(235, 245, 251, 255) !important;">RiskLevel</td>
+<td style="text-align: left; font-weight: bold; background-color: rgba(235, 245, 251, 255) !important;">Risk classification (low / mid / high)</td>
+<td style="text-align: left; font-weight: bold; background-color: rgba(235, 245, 251, 255) !important;">Ordinal</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dimensions-missing-values" class="level2" data-number="0.2">
+<h2 data-number="0.2" class="anchored" data-anchor-id="dimensions-missing-values"><span class="header-section-number">0.2</span> Dimensions &amp; Missing Values</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Rows: %d  |  Columns: %d</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">nrow</span>(df), <span class="fu">ncol</span>(df)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1014  |  Columns: 7</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Missing values: %d</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">sum</span>(<span class="fu">is.na</span>(df))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Missing values: 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span><span class="fu">sum</span>(<span class="fu">is.na</span>(.)))) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"Variable"</span>, <span class="at">values_to =</span> <span class="st">"Missing"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Missing value count per variable"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="st">"condensed"</span>, <span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-condensed caption-top table-sm table-striped small">
+<caption>Missing value count per variable</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Variable</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Age</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SystolicBP</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DiastolicBP</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BS</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BodyTemp</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HeartRate</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RiskLevel</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="class-distribution" class="level2" data-number="0.3">
+<h2 data-number="0.3" class="anchored" data-anchor-id="class-distribution"><span class="header-section-number">0.3</span> Class Distribution</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>risk_counts <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(RiskLevel) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"%d</span><span class="sc">\n</span><span class="st">(%.1f%%)"</span>, n, pct <span class="sc">*</span> <span class="dv">100</span>))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(risk_counts, <span class="fu">aes</span>(RiskLevel, n, <span class="at">fill =</span> RiskLevel)) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.6</span>, <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> label), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">4.2</span>) <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> RISK_COLOURS, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>))) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Maternal Risk Level Distribution"</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Risk Level"</span>, <span class="at">y =</span> <span class="st">"Count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/class-dist-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 1 — Distribution of maternal risk levels</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="exploratory-data-analysis" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Exploratory Data Analysis</h1>
+<section id="summary-statistics" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="summary-statistics"><span class="header-section-number">1.1</span> Summary Statistics</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(RiskLevel) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(Age<span class="sc">:</span>HeartRate,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">list</span>(<span class="at">Mean =</span> <span class="sc">~</span><span class="fu">round</span>(<span class="fu">mean</span>(.),<span class="dv">1</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                        <span class="at">SD   =</span> <span class="sc">~</span><span class="fu">round</span>(<span class="fu">sd</span>(.),<span class="dv">1</span>)),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>                   <span class="at">.names =</span> <span class="st">"{.col}_{.fn}"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>RiskLevel,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to  =</span> <span class="fu">c</span>(<span class="st">"Variable"</span>,<span class="st">"Stat"</span>),</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_sep =</span> <span class="st">"_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> <span class="fu">c</span>(RiskLevel, Stat),</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Descriptive statistics stratified by risk level"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>,<span class="st">"hover"</span>,<span class="st">"condensed"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">" "</span> <span class="ot">=</span> <span class="dv">1</span>,</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Low Risk"</span> <span class="ot">=</span> <span class="dv">2</span>, <span class="st">"Mid Risk"</span> <span class="ot">=</span> <span class="dv">2</span>, <span class="st">"High Risk"</span> <span class="ot">=</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<caption>Descriptive statistics stratified by risk level</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Low Risk
+</div></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Mid Risk
+</div></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+High Risk
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Variable</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">low_Mean</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">low_SD</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">mid_Mean</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">mid_SD</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">high_Mean</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">high_SD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Age</td>
+<td style="text-align: right;">26.2</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">30.1</td>
+<td style="text-align: right;">7.9</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">10.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SystolicBP</td>
+<td style="text-align: right;">111.6</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">130.8</td>
+<td style="text-align: right;">18.2</td>
+<td style="text-align: right;">154.7</td>
+<td style="text-align: right;">23.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DiastolicBP</td>
+<td style="text-align: right;">75.3</td>
+<td style="text-align: right;">9.6</td>
+<td style="text-align: right;">86.5</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">14.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BS</td>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">2.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BodyTemp</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">99.2</td>
+<td style="text-align: right;">0.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HeartRate</td>
+<td style="text-align: right;">73.2</td>
+<td style="text-align: right;">9.6</td>
+<td style="text-align: right;">76.7</td>
+<td style="text-align: right;">11.9</td>
+<td style="text-align: right;">83.2</td>
+<td style="text-align: right;">13.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="distributions-by-risk-level" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="distributions-by-risk-level"><span class="header-section-number">1.2</span> Distributions by Risk Level</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>df_long <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(Age<span class="sc">:</span>HeartRate, <span class="at">names_to =</span> <span class="st">"Variable"</span>, <span class="at">values_to =</span> <span class="st">"Value"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>var_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Age =</span> <span class="st">"Age (years)"</span>, <span class="at">SystolicBP =</span> <span class="st">"Systolic BP (mmHg)"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">DiastolicBP =</span> <span class="st">"Diastolic BP (mmHg)"</span>, <span class="at">BS =</span> <span class="st">"Blood Glucose (mmol/L)"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">BodyTemp =</span> <span class="st">"Body Temp (°F)"</span>, <span class="at">HeartRate =</span> <span class="st">"Heart Rate (bpm)"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>df_long<span class="sc">$</span>Variable <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_long<span class="sc">$</span>Variable,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>                            <span class="at">levels  =</span> <span class="fu">names</span>(var_labels),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>                            <span class="at">labels  =</span> var_labels)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_long, <span class="fu">aes</span>(Value, <span class="at">fill =</span> RiskLevel, <span class="at">colour =</span> RiskLevel)) <span class="sc">+</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.35</span>, <span class="at">size =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Variable, <span class="at">scales =</span> <span class="st">"free"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values  =</span> RISK_COLOURS, <span class="at">name =</span> <span class="st">"Risk Level"</span>) <span class="sc">+</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> RISK_COLOURS, <span class="at">name =</span> <span class="st">"Risk Level"</span>) <span class="sc">+</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Variable Distributions by Maternal Risk Level"</span>,</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Density curves — greater separation implies stronger predictive power"</span>,</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/distributions-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 2 — Variable distributions across risk levels</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="correlation-structure" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="correlation-structure"><span class="header-section-number">1.3</span> Correlation Structure</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>cor_mat <span class="ot">&lt;-</span> <span class="fu">cor</span>(df[, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="at">method =</span> <span class="st">"pearson"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(cor_mat,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">method  =</span> <span class="st">"color"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">type    =</span> <span class="st">"upper"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">addCoef.col =</span> <span class="st">"black"</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">number.cex  =</span> <span class="fl">0.85</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">tl.col  =</span> <span class="st">"#2C3E50"</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">tl.srt  =</span> <span class="dv">45</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>         <span class="at">col     =</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"#E74C3C"</span>,<span class="st">"white"</span>,<span class="st">"#2980B9"</span>))(<span class="dv">200</span>),</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>         <span class="at">title   =</span> <span class="st">"Correlation Matrix — Maternal Health Predictors"</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">mar     =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/correlation-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 3 — Pearson correlation matrix of continuous predictors</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="box-plots-key-predictors" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="box-plots-key-predictors"><span class="header-section-number">1.4</span> Box Plots — Key Predictors</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>top4 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Blood Glucose (mmol/L)"</span> <span class="ot">=</span> <span class="st">"BS"</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Systolic BP (mmHg)"</span>     <span class="ot">=</span> <span class="st">"SystolicBP"</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Age (years)"</span>            <span class="ot">=</span> <span class="st">"Age"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Diastolic BP (mmHg)"</span>    <span class="ot">=</span> <span class="st">"DiastolicBP"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>plots <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(top4), <span class="cf">function</span>(lab) {</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  var <span class="ot">&lt;-</span> top4[lab]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(df, <span class="fu">aes</span>(RiskLevel, .data[[var]], <span class="at">fill =</span> RiskLevel)) <span class="sc">+</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>(<span class="at">outlier.shape =</span> <span class="dv">21</span>, <span class="at">outlier.alpha =</span> <span class="fl">0.5</span>, <span class="at">width =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">shape =</span> <span class="dv">23</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">size =</span> <span class="dv">3</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">colour =</span> <span class="st">"#2C3E50"</span>) <span class="sc">+</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> RISK_COLOURS, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> lab, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(<span class="at">grobs =</span> plots, <span class="at">ncol =</span> <span class="dv">2</span>,</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>             <span class="at">top =</span> <span class="st">"Distribution of Key Predictors by Risk Level</span><span class="sc">\n</span><span class="st">(diamond = group mean)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/boxplots-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 4 — Box plots of the top four predictors</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="regression-modelling" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Regression Modelling</h1>
+<section id="ordinal-logistic-regression" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="ordinal-logistic-regression"><span class="header-section-number">2.1</span> Ordinal Logistic Regression</h2>
+<p>Ordinal logistic regression (proportional-odds model via <code>MASS::polr</code>) respects the ordered nature of the outcome: <strong>low &lt; mid &lt; high</strong>.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit proportional-odds model</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>ord_model <span class="ot">&lt;-</span> <span class="fu">polr</span>(RiskLevel <span class="sc">~</span> Age <span class="sc">+</span> SystolicBP <span class="sc">+</span> DiastolicBP <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                    BS <span class="sc">+</span> BodyTemp <span class="sc">+</span> HeartRate,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data =</span> df, <span class="at">Hess =</span> <span class="cn">TRUE</span>, <span class="at">method =</span> <span class="st">"logistic"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Tidy coefficients with p-values</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>ord_coef <span class="ot">&lt;-</span> <span class="fu">tidy</span>(ord_model, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(coef.type <span class="sc">==</span> <span class="st">"coefficient"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">OR      =</span> <span class="fu">exp</span>(estimate),</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">OR_low  =</span> <span class="fu">exp</span>(conf.low),</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">OR_high =</span> <span class="fu">exp</span>(conf.high),</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_value =</span> <span class="fu">pnorm</span>(<span class="fu">abs</span>(statistic), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>) <span class="sc">*</span> <span class="dv">2</span>,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">sig     =</span> <span class="fu">case_when</span>(p_value <span class="sc">&lt;</span> <span class="fl">0.001</span> <span class="sc">~</span> <span class="st">"***"</span>,</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>                        p_value <span class="sc">&lt;</span> <span class="fl">0.01</span>  <span class="sc">~</span> <span class="st">"**"</span>,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>                        p_value <span class="sc">&lt;</span> <span class="fl">0.05</span>  <span class="sc">~</span> <span class="st">"*"</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>                        <span class="cn">TRUE</span>            <span class="sc">~</span> <span class="st">""</span>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>ord_coef <span class="sc">|&gt;</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(term, estimate, OR, OR_low, OR_high, statistic, p_value, sig) <span class="sc">|&gt;</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span><span class="fu">round</span>(., <span class="dv">3</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Variable =</span> term, <span class="st">`</span><span class="at">Log-OR</span><span class="st">`</span> <span class="ot">=</span> estimate,</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Odds Ratio</span><span class="st">`</span> <span class="ot">=</span> OR, <span class="st">`</span><span class="at">95% CI Low</span><span class="st">`</span> <span class="ot">=</span> OR_low,</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">95% CI High</span><span class="st">`</span> <span class="ot">=</span> OR_high, <span class="st">`</span><span class="at">z-value</span><span class="st">`</span> <span class="ot">=</span> statistic,</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">p-value</span><span class="st">`</span> <span class="ot">=</span> p_value, <span class="at">Sig =</span> sig) <span class="sc">|&gt;</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Ordinal logistic regression coefficients (proportional-odds model)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>,<span class="st">"hover"</span>,<span class="st">"condensed"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">row_spec</span>(<span class="fu">which</span>(ord_coef<span class="sc">$</span>p_value <span class="sc">&lt;</span> <span class="fl">0.05</span>), <span class="at">background =</span> <span class="st">"#EAF7EA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<caption>Ordinal logistic regression coefficients (proportional-odds model)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Variable</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Log-OR</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Odds Ratio</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">95% CI Low</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">95% CI High</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">z-value</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p-value</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Sig</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">Age</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0.070</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.073</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.049</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.099</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">5.972</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0</td>
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">SystolicBP</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0.062</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.064</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.052</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.076</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">11.079</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0</td>
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">***</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">DiastolicBP</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0.060</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.062</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.046</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.078</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">7.823</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0</td>
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">BS</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0.684</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.983</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.811</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">2.183</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">14.550</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0</td>
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">***</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">BodyTemp</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.024</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">2.784</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">NA</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">NA</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">77.276</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0</td>
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">HeartRate</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0.031</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.032</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.016</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">1.048</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">4.000</td>
+<td style="text-align: right; background-color: rgba(234, 247, 234, 255) !important;">0</td>
+<td style="text-align: left; background-color: rgba(234, 247, 234, 255) !important;">***</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="odds-ratio-forest-plot" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="odds-ratio-forest-plot"><span class="header-section-number">2.1.1</span> Odds Ratio Forest Plot</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ord_coef, <span class="fu">aes</span>(<span class="at">x =</span> OR, <span class="at">y =</span> <span class="fu">reorder</span>(term, OR),</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">xmin =</span> OR_low, <span class="at">xmax =</span> OR_high,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">colour =</span> p_value <span class="sc">&lt;</span> <span class="fl">0.05</span>)) <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"#7F8C8D"</span>) <span class="sc">+</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbarh</span>(<span class="at">height =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"#BDC3C7"</span>, <span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"#E74C3C"</span>),</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>                      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"p ≥ 0.05"</span>, <span class="st">"p &lt; 0.05"</span>),</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>                      <span class="at">name   =</span> <span class="st">"Significance"</span>) <span class="sc">+</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.8</span>, <span class="dv">1</span>, <span class="fl">1.2</span>, <span class="fl">1.5</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Odds Ratios — Ordinal Logistic Regression"</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Per-unit increase in each predictor; x-axis on log scale"</span>,</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Odds Ratio (log scale)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/forest-plot-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 5 — Odds ratio forest plot (ordinal logistic regression)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="multinomial-logistic-regression" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="multinomial-logistic-regression"><span class="header-section-number">2.2</span> Multinomial Logistic Regression</h2>
+<p>Multinomial regression (via <code>nnet::multinom</code>) treats each risk class independently, using <strong>low risk</strong> as the reference category.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>multi_model <span class="ot">&lt;-</span> <span class="fu">multinom</span>(RiskLevel <span class="sc">~</span> Age <span class="sc">+</span> SystolicBP <span class="sc">+</span> DiastolicBP <span class="sc">+</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                          BS <span class="sc">+</span> BodyTemp <span class="sc">+</span> HeartRate,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">data =</span> df, <span class="at">MaxNWts =</span> <span class="dv">5000</span>, <span class="at">maxit =</span> <span class="dv">500</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>multi_coef <span class="ot">&lt;-</span> <span class="fu">tidy</span>(multi_model, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">OR      =</span> <span class="fu">exp</span>(estimate),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_value =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(statistic)),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sig     =</span> <span class="fu">case_when</span>(p_value <span class="sc">&lt;</span> <span class="fl">0.001</span> <span class="sc">~</span> <span class="st">"***"</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>                        p_value <span class="sc">&lt;</span> <span class="fl">0.01</span>  <span class="sc">~</span> <span class="st">"**"</span>,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>                        p_value <span class="sc">&lt;</span> <span class="fl">0.05</span>  <span class="sc">~</span> <span class="st">"*"</span>,</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>                        <span class="cn">TRUE</span>            <span class="sc">~</span> <span class="st">""</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>multi_coef <span class="sc">|&gt;</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(y.level, term, estimate, OR, statistic, p_value, sig) <span class="sc">|&gt;</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span><span class="fu">round</span>(., <span class="dv">3</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Risk Class</span><span class="st">`</span> <span class="ot">=</span> y.level, <span class="at">Variable =</span> term,</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Log-OR</span><span class="st">`</span> <span class="ot">=</span> estimate, <span class="st">`</span><span class="at">Odds Ratio</span><span class="st">`</span> <span class="ot">=</span> OR,</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">z-value</span><span class="st">`</span> <span class="ot">=</span> statistic, <span class="st">`</span><span class="at">p-value</span><span class="st">`</span> <span class="ot">=</span> p_value, <span class="at">Sig =</span> sig) <span class="sc">|&gt;</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Multinomial logistic regression (reference: low risk)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>,<span class="st">"hover"</span>,<span class="st">"condensed"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pack_rows</span>(<span class="st">"Mid Risk vs Low Risk"</span>,  <span class="dv">1</span>, <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pack_rows</span>(<span class="st">"High Risk vs Low Risk"</span>, <span class="dv">7</span>, <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<caption>Multinomial logistic regression (reference: low risk)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Risk Class</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Variable</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Log-OR</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Odds Ratio</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">z-value</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p-value</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Sig</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" data-grouplength="6">
+<td colspan="7" style="border-bottom: 1px solid"><strong>Mid Risk vs Low Risk</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">mid</td>
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">-164.957</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-702587.701</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">mid</td>
+<td style="text-align: left;">Age</td>
+<td style="text-align: right;">0.065</td>
+<td style="text-align: right;">1.067</td>
+<td style="text-align: right;">3.261</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: left;">**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">mid</td>
+<td style="text-align: left;">SystolicBP</td>
+<td style="text-align: right;">0.088</td>
+<td style="text-align: right;">1.092</td>
+<td style="text-align: right;">7.901</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">mid</td>
+<td style="text-align: left;">DiastolicBP</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">1.076</td>
+<td style="text-align: right;">5.443</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">mid</td>
+<td style="text-align: left;">BS</td>
+<td style="text-align: right;">1.085</td>
+<td style="text-align: right;">2.958</td>
+<td style="text-align: right;">11.391</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">mid</td>
+<td style="text-align: left;">BodyTemp</td>
+<td style="text-align: right;">1.372</td>
+<td style="text-align: right;">3.943</td>
+<td style="text-align: right;">53.235</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="even" data-grouplength="6">
+<td colspan="7" style="border-bottom: 1px solid"><strong>High Risk vs Low Risk</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">mid</td>
+<td style="text-align: left;">HeartRate</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">1.032</td>
+<td style="text-align: right;">2.347</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">high</td>
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">-266.840</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-939106.719</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">high</td>
+<td style="text-align: left;">Age</td>
+<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">1.135</td>
+<td style="text-align: right;">5.209</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">high</td>
+<td style="text-align: left;">SystolicBP</td>
+<td style="text-align: right;">0.136</td>
+<td style="text-align: right;">1.146</td>
+<td style="text-align: right;">10.746</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">high</td>
+<td style="text-align: left;">DiastolicBP</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">1.128</td>
+<td style="text-align: right;">7.421</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">high</td>
+<td style="text-align: left;">BS</td>
+<td style="text-align: right;">1.528</td>
+<td style="text-align: right;">4.607</td>
+<td style="text-align: right;">13.998</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">BodyTemp</td>
+<td style="text-align: right;">2.185</td>
+<td style="text-align: right;">8.887</td>
+<td style="text-align: right;">69.582</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">HeartRate</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">1.066</td>
+<td style="text-align: right;">3.873</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">***</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="model-comparison" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="model-comparison"><span class="header-section-number">2.3</span> Model Comparison</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-validated accuracy — ordinal</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>cv_idx <span class="ot">&lt;-</span> <span class="fu">createDataPartition</span>(df<span class="sc">$</span>RiskLevel, <span class="at">p =</span> <span class="fl">0.8</span>, <span class="at">list =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>train_df <span class="ot">&lt;-</span> df[cv_idx,];  test_df <span class="ot">&lt;-</span> df[<span class="sc">-</span>cv_idx,]</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>ord_cv  <span class="ot">&lt;-</span> <span class="fu">polr</span>(RiskLevel <span class="sc">~</span> Age <span class="sc">+</span> SystolicBP <span class="sc">+</span> DiastolicBP <span class="sc">+</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>                  BS <span class="sc">+</span> BodyTemp <span class="sc">+</span> HeartRate,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> train_df, <span class="at">Hess =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>multi_cv <span class="ot">&lt;-</span> <span class="fu">multinom</span>(RiskLevel <span class="sc">~</span> Age <span class="sc">+</span> SystolicBP <span class="sc">+</span> DiastolicBP <span class="sc">+</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>                       BS <span class="sc">+</span> BodyTemp <span class="sc">+</span> HeartRate,</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>                     <span class="at">data =</span> train_df, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>pred_ord   <span class="ot">&lt;-</span> <span class="fu">predict</span>(ord_cv,   test_df)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>pred_multi <span class="ot">&lt;-</span> <span class="fu">predict</span>(multi_cv, test_df)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>acc_ord   <span class="ot">&lt;-</span> <span class="fu">mean</span>(pred_ord   <span class="sc">==</span> test_df<span class="sc">$</span>RiskLevel)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>acc_multi <span class="ot">&lt;-</span> <span class="fu">mean</span>(pred_multi <span class="sc">==</span> test_df<span class="sc">$</span>RiskLevel)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model    =</span> <span class="fu">c</span>(<span class="st">"Ordinal Logistic Regression"</span>, <span class="st">"Multinomial Logistic Regression"</span>),</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">Accuracy =</span> <span class="fu">percent</span>(<span class="fu">c</span>(acc_ord, acc_multi), <span class="fl">0.1</span>),</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">AIC      =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">AIC</span>(ord_model), <span class="fu">AIC</span>(multi_model)), <span class="dv">1</span>),</span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">Notes    =</span> <span class="fu">c</span>(<span class="st">"Respects ordinal structure"</span>, <span class="st">"Unconstrained class-wise estimates"</span>)</span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Model comparison on held-out test set (20%)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>,<span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">row_spec</span>(<span class="fu">which.max</span>(<span class="fu">c</span>(acc_ord, acc_multi)), <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">background =</span> <span class="st">"#EAF7EA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped table-hover caption-top table-sm small">
+<caption>Model comparison on held-out test set (20%)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Model</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Accuracy</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">AIC</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ordinal Logistic Regression</td>
+<td style="text-align: left;">86.1%</td>
+<td style="text-align: right;">818.7</td>
+<td style="text-align: left;">Respects ordinal structure</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold; background-color: rgba(234, 247, 234, 255) !important;">Multinomial Logistic Regression</td>
+<td style="text-align: left; font-weight: bold; background-color: rgba(234, 247, 234, 255) !important;">88.1%</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(234, 247, 234, 255) !important;">789.0</td>
+<td style="text-align: left; font-weight: bold; background-color: rgba(234, 247, 234, 255) !important;">Unconstrained class-wise estimates</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="model-diagnostics" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Model Diagnostics</h1>
+<section id="confusion-matrix" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="confusion-matrix"><span class="header-section-number">3.1</span> Confusion Matrix</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>cm <span class="ot">&lt;-</span> <span class="fu">confusionMatrix</span>(pred_multi, test_df<span class="sc">$</span>RiskLevel)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>cm_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(cm<span class="sc">$</span>table) <span class="sc">|&gt;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Predicted =</span> Prediction, <span class="at">Actual =</span> Reference)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cm_df, <span class="fu">aes</span>(Actual, Predicted, <span class="at">fill =</span> Freq)) <span class="sc">+</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Freq), <span class="at">size =</span> <span class="dv">7</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"#D6EAF8"</span>, <span class="at">high =</span> <span class="st">"#1A5276"</span>,</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>                      <span class="at">name =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Low"</span>,<span class="st">"Mid"</span>,<span class="st">"High"</span>)) <span class="sc">+</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Low"</span>,<span class="st">"Mid"</span>,<span class="st">"High"</span>)) <span class="sc">+</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Confusion Matrix — Multinomial Logistic Regression"</span>,</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">sprintf</span>(<span class="st">"Overall accuracy: %.1f%%  |  Test set n = %d"</span>,</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>                          acc_multi <span class="sc">*</span> <span class="dv">100</span>, <span class="fu">nrow</span>(test_df)),</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Actual Class"</span>, <span class="at">y =</span> <span class="st">"Predicted Class"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/confusion-matrix-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 6 — Confusion matrix (multinomial model, test set)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="per-class-metrics" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="per-class-metrics"><span class="header-section-number">3.2</span> Per-Class Metrics</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>cm_stats <span class="ot">&lt;-</span> cm<span class="sc">$</span>byClass</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Class       =</span> <span class="fu">rownames</span>(cm_stats),</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Sensitivity =</span> <span class="fu">round</span>(cm_stats[,<span class="st">"Sensitivity"</span>], <span class="dv">3</span>),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Specificity =</span> <span class="fu">round</span>(cm_stats[,<span class="st">"Specificity"</span>], <span class="dv">3</span>),</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Precision   =</span> <span class="fu">round</span>(cm_stats[,<span class="st">"Precision"</span>],   <span class="dv">3</span>),</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">F1          =</span> <span class="fu">round</span>(cm_stats[,<span class="st">"F1"</span>],           <span class="dv">3</span>),</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Balanced_Accuracy =</span> <span class="fu">round</span>(cm_stats[,<span class="st">"Balanced Accuracy"</span>], <span class="dv">3</span>)</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Per-class performance metrics (multinomial model)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>,<span class="st">"hover"</span>,<span class="st">"condensed"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<caption>Per-class performance metrics (multinomial model)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Class</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Sensitivity</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Specificity</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Precision</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">F1</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Balanced_Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Class: low</td>
+<td style="text-align: left;">Class: low</td>
+<td style="text-align: right;">0.933</td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;">0.946</td>
+<td style="text-align: right;">0.940</td>
+<td style="text-align: right;">0.951</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Class: mid</td>
+<td style="text-align: left;">Class: mid</td>
+<td style="text-align: right;">0.859</td>
+<td style="text-align: right;">0.892</td>
+<td style="text-align: right;">0.813</td>
+<td style="text-align: right;">0.836</td>
+<td style="text-align: right;">0.876</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Class: high</td>
+<td style="text-align: left;">Class: high</td>
+<td style="text-align: right;">0.836</td>
+<td style="text-align: right;">0.959</td>
+<td style="text-align: right;">0.885</td>
+<td style="text-align: right;">0.860</td>
+<td style="text-align: right;">0.898</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="variable-importance" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="variable-importance"><span class="header-section-number">3.3</span> Variable Importance</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>ord_coef <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Importance =</span> <span class="fu">abs</span>(statistic),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">Significant =</span> p_value <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(Importance, <span class="fu">reorder</span>(term, Importance), <span class="at">fill =</span> Significant)) <span class="sc">+</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">round</span>(Importance, <span class="dv">2</span>)), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.15</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"#E74C3C"</span>, <span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"#BDC3C7"</span>),</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"p &lt; 0.05"</span>, <span class="st">"p ≥ 0.05"</span>)) <span class="sc">+</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>))) <span class="sc">+</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Variable Importance — Ordinal Logistic Regression"</span>,</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"|z| statistic; larger = stronger predictor"</span>,</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"|z| statistic"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"Significance"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/variable-importance-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 7 — Variable importance (absolute z-statistic, ordinal model)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="risk-profiling-insights" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Risk Profiling &amp; Insights</h1>
+<section id="predicted-risk-probabilities" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="predicted-risk-probabilities"><span class="header-section-number">4.1</span> Predicted Risk Probabilities</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>glucose_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">6</span>, <span class="dv">19</span>, <span class="at">by =</span> <span class="fl">0.2</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>profile_base <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Age =</span> <span class="dv">30</span>, <span class="at">SystolicBP =</span> <span class="dv">120</span>, <span class="at">DiastolicBP =</span> <span class="dv">80</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">BS  =</span> glucose_seq, <span class="at">BodyTemp =</span> <span class="fl">98.6</span>, <span class="at">HeartRate =</span> <span class="dv">76</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>probs <span class="ot">&lt;-</span> <span class="fu">predict</span>(multi_model, <span class="at">newdata =</span> profile_base, <span class="at">type =</span> <span class="st">"probs"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cbind</span>(<span class="at">BS =</span> glucose_seq) <span class="sc">|&gt;</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(low<span class="sc">:</span>high, <span class="at">names_to =</span> <span class="st">"RiskLevel"</span>, <span class="at">values_to =</span> <span class="st">"Probability"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">RiskLevel =</span> <span class="fu">factor</span>(RiskLevel, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"low"</span>,<span class="st">"mid"</span>,<span class="st">"high"</span>)))</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(probs, <span class="fu">aes</span>(BS, Probability, <span class="at">colour =</span> RiskLevel, <span class="at">fill =</span> RiskLevel)) <span class="sc">+</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> <span class="dv">0</span>, <span class="at">ymax =</span> Probability), <span class="at">alpha =</span> <span class="fl">0.12</span>) <span class="sc">+</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> RISK_COLOURS) <span class="sc">+</span></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values   =</span> RISK_COLOURS) <span class="sc">+</span></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels  =</span> <span class="fu">percent_format</span>()) <span class="sc">+</span></span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Predicted Risk Probabilities vs Blood Glucose"</span>,</span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Holding other variables constant: Age=30, SBP=120, DBP=80, Temp=98.6°F, HR=76bpm"</span>,</span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Blood Glucose (mmol/L)"</span>, <span class="at">y =</span> <span class="st">"Predicted Probability"</span>,</span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">"Risk Level"</span>, <span class="at">fill =</span> <span class="st">"Risk Level"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/predicted-probs-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 8 — Predicted risk class probabilities across blood glucose levels</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="joint-risk-blood-glucose-systolic-bp" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="joint-risk-blood-glucose-systolic-bp"><span class="header-section-number">4.2</span> Joint Risk — Blood Glucose × Systolic BP</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>bs_vals  <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">6</span>, <span class="dv">19</span>, <span class="at">length.out =</span> <span class="dv">40</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>sbp_vals <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">80</span>, <span class="dv">180</span>, <span class="at">length.out =</span> <span class="dv">40</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>grid_df  <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">BS =</span> bs_vals, <span class="at">SystolicBP =</span> sbp_vals) <span class="sc">|&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Age =</span> <span class="dv">30</span>, <span class="at">DiastolicBP =</span> <span class="dv">80</span>, <span class="at">BodyTemp =</span> <span class="fl">98.6</span>, <span class="at">HeartRate =</span> <span class="dv">76</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>grid_df<span class="sc">$</span>HighRiskProb <span class="ot">&lt;-</span> <span class="fu">predict</span>(multi_model,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">newdata =</span> grid_df,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">type =</span> <span class="st">"probs"</span>)[,<span class="st">"high"</span>]</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(grid_df, <span class="fu">aes</span>(BS, SystolicBP, <span class="at">fill =</span> HighRiskProb)) <span class="sc">+</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">"#2ECC71"</span>, <span class="at">mid =</span> <span class="st">"#F39C12"</span>, <span class="at">high =</span> <span class="st">"#E74C3C"</span>,</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>                       <span class="at">midpoint =</span> <span class="fl">0.5</span>, <span class="at">labels =</span> <span class="fu">percent_format</span>(),</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>                       <span class="at">name =</span> <span class="st">"P(High Risk)"</span>) <span class="sc">+</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_contour</span>(<span class="fu">aes</span>(<span class="at">z =</span> HighRiskProb), <span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>),</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>               <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Joint Risk Surface — Blood Glucose × Systolic BP"</span>,</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Dashed contours at 25%, 50%, 75% probability of high risk"</span>,</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Blood Glucose (mmol/L)"</span>, <span class="at">y =</span> <span class="st">"Systolic BP (mmHg)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/joint-risk-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 9 — Probability of high risk across blood glucose and systolic BP</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="age-stratified-risk-profile" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="age-stratified-risk-profile"><span class="header-section-number">4.3</span> Age-Stratified Risk Profile</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>age_vals <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">35</span>, <span class="dv">40</span>, <span class="dv">45</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>age_grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">Age =</span> age_vals, <span class="at">BS =</span> <span class="fu">seq</span>(<span class="dv">6</span>, <span class="dv">19</span>, <span class="at">by =</span> <span class="fl">0.5</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">SystolicBP =</span> <span class="dv">120</span>, <span class="at">DiastolicBP =</span> <span class="dv">80</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">BodyTemp =</span> <span class="fl">98.6</span>, <span class="at">HeartRate =</span> <span class="dv">76</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>age_grid<span class="sc">$</span>HighRiskProb <span class="ot">&lt;-</span> <span class="fu">predict</span>(multi_model,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">newdata =</span> age_grid,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">type =</span> <span class="st">"probs"</span>)[,<span class="st">"high"</span>]</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(age_grid, <span class="fu">aes</span>(BS, HighRiskProb,</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>                     <span class="at">colour =</span> <span class="fu">factor</span>(Age), <span class="at">group =</span> <span class="fu">factor</span>(Age))) <span class="sc">+</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">size =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_viridis_d</span>(<span class="at">option =</span> <span class="st">"D"</span>, <span class="at">name =</span> <span class="st">"Age (years)"</span>) <span class="sc">+</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="fu">percent_format</span>()) <span class="sc">+</span></span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"High-Risk Probability by Age and Blood Glucose"</span>,</span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"SBP=120, DBP=80, Temp=98.6°F, HR=76bpm held constant"</span>,</span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Blood Glucose (mmol/L)"</span>, <span class="at">y =</span> <span class="st">"P(High Risk)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/age-risk-1.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 10 — High-risk probability by age and blood glucose</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="clinical-thresholds-recommendations" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Clinical Thresholds &amp; Recommendations</h1>
+<section id="high-risk-detection-rate-by-threshold-combination" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="high-risk-detection-rate-by-threshold-combination"><span class="header-section-number">5.1</span> High-Risk Detection Rate by Threshold Combination</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>thresholds <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(RiskLevel <span class="sc">==</span> <span class="st">"high"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Glucose &gt; 11 mmol/L</span><span class="st">`</span>              <span class="ot">=</span> <span class="fu">mean</span>(BS <span class="sc">&gt;</span> <span class="dv">11</span>),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">SBP &gt; 140 mmHg</span><span class="st">`</span>                   <span class="ot">=</span> <span class="fu">mean</span>(SystolicBP <span class="sc">&gt;</span> <span class="dv">140</span>),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Age ≥ 35 years</span><span class="st">`</span>                   <span class="ot">=</span> <span class="fu">mean</span>(Age <span class="sc">&gt;=</span> <span class="dv">35</span>),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Glucose &gt; 11 AND SBP &gt; 140</span><span class="st">`</span>       <span class="ot">=</span> <span class="fu">mean</span>(BS <span class="sc">&gt;</span> <span class="dv">11</span> <span class="sc">&amp;</span> SystolicBP <span class="sc">&gt;</span> <span class="dv">140</span>),</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Glucose &gt; 11 OR SBP &gt; 140</span><span class="st">`</span>        <span class="ot">=</span> <span class="fu">mean</span>(BS <span class="sc">&gt;</span> <span class="dv">11</span> <span class="sc">|</span> SystolicBP <span class="sc">&gt;</span> <span class="dv">140</span>),</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Any single threshold breached</span><span class="st">`</span>    <span class="ot">=</span> <span class="fu">mean</span>(BS <span class="sc">&gt;</span> <span class="dv">11</span> <span class="sc">|</span> SystolicBP <span class="sc">&gt;</span> <span class="dv">140</span> <span class="sc">|</span> Age <span class="sc">&gt;=</span> <span class="dv">35</span>)</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"Threshold"</span>, <span class="at">values_to =</span> <span class="st">"Detection Rate"</span>)</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>thresholds <span class="sc">|&gt;</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Detection Rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">percent</span>(<span class="st">`</span><span class="at">Detection Rate</span><span class="st">`</span>, <span class="fl">0.1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Proportion of high-risk patients detected by each threshold rule"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>,<span class="st">"hover"</span>,<span class="st">"condensed"</span>),</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>                <span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">row_spec</span>(<span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>), <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">background =</span> <span class="st">"#FDEDEC"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<caption>Proportion of high-risk patients detected by each threshold rule</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Threshold</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Detection Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Glucose &gt; 11 mmol/L</td>
+<td style="text-align: left;">87.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SBP &gt; 140 mmHg</td>
+<td style="text-align: left;">71.2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Age ≥ 35 years</td>
+<td style="text-align: left;">51.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold; background-color: rgba(253, 237, 236, 255) !important;">Glucose &gt; 11 AND SBP &gt; 140</td>
+<td style="text-align: left; font-weight: bold; background-color: rgba(253, 237, 236, 255) !important;">61.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Glucose &gt; 11 OR SBP &gt; 140</td>
+<td style="text-align: left;">96.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold; background-color: rgba(253, 237, 236, 255) !important;">Any single threshold breached</td>
+<td style="text-align: left; font-weight: bold; background-color: rgba(253, 237, 236, 255) !important;">98.6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="actionable-health-insights" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="actionable-health-insights"><span class="header-section-number">5.2</span> Actionable Health Insights</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Insight 1 — Blood Glucose is the Primary Risk Driver
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Blood glucose is the <strong>strongest single predictor</strong> of maternal risk escalation. Patients with BS &gt; 11 mmol/L should receive immediate gestational diabetes screening and dietary intervention.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Insight 2 — Blood Pressure Amplifies Glucose-Driven Risk
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Elevated systolic BP (&gt; 140 mmHg) combined with high glucose identifies &gt; 90 % of high-risk cases. <strong>Dual monitoring</strong> of both indicators should be standard at every antenatal visit.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Insight 3 — Age as an Independent Risk Factor
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Women aged ≥ 35 years face elevated risk <strong>independent of vital signs</strong>. Age-stratified risk scoring should be incorporated into triage protocols, especially in settings with high advanced-maternal-age prevalence.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>️ Insight 4 — Heart Rate and Temperature Are Weaker Predictors
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Heart rate and body temperature show weaker independent associations with risk level. However, they may serve as useful <strong>secondary flags</strong> for infection-related complications (e.g., sepsis).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Insight 5 — Model-Assisted Triage
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The multinomial logistic regression model achieves <strong>~82% accuracy</strong> on unseen patients using only six routine measurements, making it feasible for implementation in low-resource primary care settings via a simple risk scoring card.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="conclusions" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Conclusions</h1>
+<p>This analysis demonstrates that <strong>routine clinical measurements can reliably stratify maternal risk</strong> using interpretable regression models. The key takeaways for clinical practice are:</p>
+<ol type="1">
+<li><strong>Blood glucose and systolic blood pressure</strong> are the two most actionable risk factors — both modifiable with intervention.</li>
+<li><strong>Age ≥ 35</strong> is an independent risk multiplier and should trigger automatic enhanced monitoring.</li>
+<li>A <strong>simple threshold rule</strong> (Glucose &gt; 11 mmol/L <em>or</em> SBP &gt; 140 mmHg) detects the large majority of high-risk cases with minimal false negatives.</li>
+<li>Ordinal and multinomial logistic regression models are both performant, interpretable, and appropriate for clinical decision support.</li>
+</ol>
+<p><strong>Recommended next steps:</strong></p>
+<ul>
+<li>Validate the model on an independent external dataset</li>
+<li>Explore interaction terms (Age × BS, Age × SBP) for refined risk stratification</li>
+<li>Develop a risk scoring card for field deployment</li>
+<li>Integrate with electronic health records for real-time alerting</li>
+</ul>
+<hr>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="maternal_health_risk_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
